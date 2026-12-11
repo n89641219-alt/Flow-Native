@@ -5,8 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip Project
-        run: unzip -o Flow-Native-Android.zip
+      - name: Unzip & Fix Project
+        run: |
+          unzip -o Flow-Native-Android.zip
+          sed -i 's/return@detectLongPress/return@detectTapGestures/g' app/src/main/java/com/flow/mediahub/ui/PlayerScreen.kt
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
@@ -20,4 +22,3 @@ jobs:
         with:
           name: Flow-Native-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-          
